@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { -webkit-tap-highlight-color: transparent; }
+body { background: #F6F5F2; color: #1B1F3B; font-family: var(--font-body), system-ui, sans-serif; overscroll-behavior-y: none; }
+h1, h2, h3, .font-display { font-family: var(--font-display), system-ui, sans-serif; }
+:focus-visible { outline: 3px solid #E8412F; outline-offset: 2px; }
+.card { background: #fff; border: 1px solid #E3E0D8; border-radius: 20px; }
+.input { width: 100%; background: #fff; border: 1.5px solid #E3E0D8; border-radius: 12px; padding: 0.7rem 0.9rem; font-size: 16px; color: inherit; }
+.input:focus { outline: none; border-color: #1B1F3B; box-shadow: 0 0 0 3px #FFD84D; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 12px; padding: 0.75rem 1.2rem; font-weight: 700; transition: transform 0.1s, background 0.15s; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; }
+.btn-ink { background: #1B1F3B; color: #fff; }
+.btn-ink:hover { background: #2a3060; }
+.btn-coral { background: #E8412F; color: #fff; }
+.btn-coral:hover { background: #d23624; }
+.btn-line { background: #fff; border: 1.5px solid #E3E0D8; }
+.btn-line:hover { background: #efede7; }
+.marker { background: linear-gradient(180deg, transparent 58%, rgba(255, 216, 77, 0.9) 58%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.15em; }
+.read { font-family: var(--font-read), serif; line-height: 2.05; font-size: 1.08rem; }
+.chip { display: inline-flex; align-items: center; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1.5px solid #E3E0D8; background: #fff; font-weight: 700; font-size: 0.85rem; }
+.chip[aria-pressed="true"] { background: #1B1F3B; color: #fff; border-color: #1B1F3B; }
+.scroll-x { overflow-x: auto; scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar { display: none; }
+@keyframes pop { from { transform: translateY(-12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.pop { animation: pop 0.25s ease-out; }
+@keyframes sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.shimmer { background: linear-gradient(90deg, #E3E0D8 25%, #FFD84D 50%, #E3E0D8 75%); background-size: 200% 100%; animation: sweep 2.2s linear infinite; }
+
+.print-only { display: none; }
+@media print {
+  body { background: #fff; }
+  body * { visibility: hidden; }
+  .print-only, .print-only * { visibility: visible; }
+  .print-only { display: block; position: absolute; inset: 0 auto auto 0; width: 100%; padding: 12mm; }
+  @page { margin: 8mm; }
+}
